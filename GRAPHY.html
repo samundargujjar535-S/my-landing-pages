@@ -11,7 +11,10 @@ var WORKSHOP = {
   date:        "2026-12-12",   // Workshop ki date   -> format: YYYY-MM-DD
   time:        "18:00",        // Workshop ka time   -> 24-hour HH:MM, India time (IST). 18:00 = 6:00 PM
   paymentLink: "https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view",  // Saare CTA buttons isi link par jayenge
-  price:       "99"            // Price in ₹, sirf number
+  price:         "99",         // Offer price in ₹, sirf number
+  originalPrice: "499",        // Asli price — kata hua dikhega (₹499 -> ₹99). Nahi chahiye to "" kar do
+  seatsTotal:    200,          // Kul seats
+  seatsFilled:   170           // Kitni seats bhar gayi — bar me "170/200 filled" aur "Only 30 left" dikhega
 };
 /* ========================================================================== */
 </script>
@@ -119,7 +122,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ub-a .ic{width:15px;height:15px;stroke-width:2.2}
 
 /* ================= HERO ================= */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:16px 0 44px;--h:clamp(190px,calc(100vh - 560px),470px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:16px 0 44px;--h:clamp(180px,calc(100vh - 620px),420px)}
 .hbg{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hbg-base{position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 20%,rgba(86,102,243,.34),transparent 72%),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(49,62,206,.2),transparent 70%),linear-gradient(180deg,#05061A 0%,#070823 55%,#06071A 100%)}
 .hbg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(174,184,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(174,184,255,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 50% 30%,#000,transparent 75%)}
@@ -771,7 +774,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .ubt{min-width:26px;height:24px;font-size:12.5px;padding:0 3px;border-radius:6px}
   .ub-c i{font-size:10.5px;margin-right:2px}
   .ub-a{padding:7px 12px;font-size:13px}
-  .hero{--h:clamp(220px,35vh,300px);padding-top:14px}
+  .hero{--h:clamp(200px,calc(100vh - 548px),300px);padding-top:14px}
   .hpill{gap:8px;padding:6px 14px 6px 12px;font-size:12.5px}
   .hpill .aud,.hpill .sep{display:none}
   .hvis{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -1108,6 +1111,62 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reel.playing{transform:none;cursor:default}
 .reel.playing .rplay,.reel.playing .rbar,.reel.playing .rscr::after{display:none}
 .reel.playing:hover .rscr img{transform:none}
+
+/* ================= fixes: trust row + sticky CTA text ================= */
+.fav{flex:none}
+.trx{min-width:0}
+.sbar .btn{white-space:nowrap}
+.micro>span{text-wrap:balance}
+@media (max-width:480px){
+  .fav img{width:32px;height:32px;margin-left:-10px}
+  .trx small{font-size:12.5px}
+  .trust .tr1:first-child{flex-direction:column;gap:8px;text-align:center}
+  .trust .tr1:first-child .trx small{text-wrap:balance}
+}
+
+/* ================= SEATS bar (under every CTA) — themed ================= */
+.seats{display:flex;flex-direction:column;gap:8px;width:min(100%,420px);margin-top:18px;text-align:left}
+.seats-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 13px/1.2 var(--f);color:var(--sub)}
+.seats-top em{font-style:normal;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seats-l{gap:8px!important}
+.seats-f b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.seats-l{padding:4px 10px 4px 9px;border-radius:999px;background:#FFF1F2;border:1px solid #FECDD3;color:#BE123C;font-weight:600}
+.seats-l b{font-weight:800;color:#E11D48;font-variant-numeric:tabular-nums}
+.seats-l .pulse{width:6px;height:6px}
+.seats-bar{position:relative;height:10px;border-radius:999px;background:#E6E8FB;box-shadow:inset 0 1px 2px rgba(13,16,48,.08);overflow:hidden}
+.seats-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;
+  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px),linear-gradient(90deg,#6C77E6 0%,#313ECE 70%,#2530B5 100%);
+  box-shadow:0 0 12px rgba(49,62,206,.45);animation:seatStripes 1s linear infinite}
+.seats-bar i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:18px;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));animation:seatGlow 1.6s ease-in-out infinite}
+@keyframes seatStripes{to{background-position:19.8px 0,0 0}}
+@keyframes seatGlow{0%,100%{opacity:.2}50%{opacity:1}}
+/* dark sections */
+:is(.hero,.dk,.strip) .seats-top{color:rgba(255,255,255,.66)}
+:is(.hero,.dk,.strip) .seats-f b{color:#fff}
+:is(.hero,.dk,.strip) .seats-l{background:rgba(255,59,78,.12);border-color:rgba(255,59,78,.35);color:#FFC2C9}
+:is(.hero,.dk,.strip) .seats-l b{color:#fff}
+:is(.hero,.dk,.strip) .seats-bar{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+:is(.hero,.dk,.strip) .seats-bar i{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.2) 0 7px,transparent 7px 14px),linear-gradient(90deg,#8E96EC 0%,#5562E3 55%,#313ECE 100%);box-shadow:0 0 14px rgba(110,120,240,.6)}
+/* blue countdown card */
+.clc .seats-top{color:rgba(255,255,255,.8)}
+.clc .seats-f b{color:#fff}
+.clc .seats-l{background:#fff;border-color:#fff;color:#BE123C}
+.clc .seats-bar{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.clc .seats-bar i{background:repeating-linear-gradient(-45deg,rgba(49,62,206,.14) 0 7px,transparent 7px 14px),linear-gradient(90deg,#DADDFB,#fff);box-shadow:0 0 14px rgba(255,255,255,.55)}
+.seats-m{display:none}
+@media (max-width:760px){
+  .seats{width:100%;max-width:420px}
+  .seats-m{display:flex}
+  .seats-top{font-size:12.5px}
+}
+/* ================= struck-through original price ================= */
+.was{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#E5484D;opacity:.7;font-weight:500;margin-right:1px}
+.micro .now{font-weight:700;color:var(--ink)}
+:is(.hero,.dk) .micro .now,.clc .micro .now{color:#fff}
+.wcell .was{font-size:.74em;opacity:.65;text-decoration-color:#FF8A95}
+.wcell.seat b{white-space:nowrap}
+.sbar .was{font-size:.85em;opacity:.65;text-decoration-color:#FF8A95}
+@media (max-width:480px){.sbar .was{display:none}}
 </style>
 </head>
 <body>
@@ -1177,7 +1236,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <i class="slab r" style="right:calc(50% - 580px);width:80px;height:44%;opacity:.75;transform:perspective(700px) rotateY(-24deg)"></i>
   </div>
   <div class="wrap center hero-in">
-    <div class="hpill rv"><b><span class="pulse"></span>Live on <span data-w="date">12th December</span></b><span class="sep" aria-hidden="true"></span><span class="aud">Perfect for: Coaches · Creators · Entrepreneurs · Course Sellers</span></div>
+    <div class="hpill rv"><b><span class="pulse"></span><span>Live on <span data-w="date">12th December</span></span></b><span class="sep" aria-hidden="true"></span><span class="aud">Perfect for: Coaches · Creators · Entrepreneurs · Course Sellers</span></div>
 
     <div class="hvis rv" style="--d:.08s">
       <i class="rdots" aria-hidden="true"></i>
@@ -1193,7 +1252,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="hsub rv" style="--d:.22s">Join this live workshop and see exactly how coaching centres around the world are using Graphy to launch faster, sell more, and automate the parts of their business that used to eat up their entire day.</p>
     <div class="hcta rv" style="--d:.28s">
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span>
     </div>
 
     <div class="when rv">
@@ -1201,12 +1261,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="wcell"><span class="wi"><svg class="ic"><use href="#i-cal"/></svg></span><span><small>Date</small><b data-w="date">12th December</b></span></div>
       <div class="wcell"><span class="wi"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Time</small><b data-w="time">6:00 PM</b></span></div>
       <div class="wcell"><span class="wi"><svg class="ic"><use href="#i-video"/></svg></span><span><small>Live</small><b>On Zoom</b></span></div>
-      <div class="wcell seat"><span class="wi"><svg class="ic"><use href="#i-ticket"/></svg></span><span><small>Your seat</small><b>Just ₹<span data-w="price">99</span></b></span></div>
+      <div class="wcell seat"><span class="wi"><svg class="ic"><use href="#i-ticket"/></svg></span><span><small>Your seat</small><b>Just <s class="was">₹<span data-w="mrp">499</span></s> ₹<span data-w="price">99</span></b></span></div>
     </div>
     <div class="trust rv">
       <div class="tr1"><span class="fav"><img src="data:image/webp;base64,UklGRqgEAABXRUJQVlA4IJwEAACwFwCdASpgAGAAPnk0lkckoqIhK5ibeJAPCWUAzi//Sw63/JCIctPOoVlfgXMIo7CfIJ7hXFiceCAs2e8+Q4iBLZGtAolGlPw3ZMqWGMW7YATs7pxMZ9Omj/KEvbLX+9SYI/N1zjT7kiaZNlHcHUdPpDP7+h9rl/gjac/nMne+0mkRzWrmULR+EhWFNwM2L4c9luOMrmar/7kxLrL4MT70/XTfM4Dhzf64peXCPE7MSlY4XNVqV3MtZ23VzqK0muxmg8SzoAAA/vD8joizSJ7iA6pCKWehVDF928EYkWsAH0ODtzbEMFmqQ+cr+i4iRTBd0tgYvJWz4QMH1al+rJwH7Adepw+lbeNLGFEHCkaJjL7UZlt1dehUiyjz3jvdNaxlbfwUKF8j5zdzZ1OuCIUPdlrLX+UR63KTdjnQ0drParkqIfWRE2zBi8I5tiSPuLVa+edrUr4FTvhECqa46Y7MT7g6lUMiofqmsNLYWKywHnWX6a3ddDJlmxMdeKJQuVKah1YR8/CPIpyPdhc6l74S31dAoLa9GmG7cCYAaUUNb04623VPIHCTZbM7v5uqbGjgDeeGDWKNneG9pAaT9cDd/fCQuhmuFDaO7U3OsSpuXIZirr+V6DNt4x/WUVqAletnQx/AWZ00hP28owGQ5MLOVVf6lXb8+6GjhaiNz2XGys0nTRphYt+zBNjbPLOGiiqkvoK5FJnpt2afUmkTKCACdJrmcNv8Q/hA96IQNfORo5wjgnbbAtGo5akAFzVYfZf97yNDVX85cbCuxulc9cRUMt8XTDdL43XVbFKGPRU2JnWGHm8dgr6duAlTPbkDNo31JQEonFo9zx77bK41uNKf2HLVvpg+SupFLKPmMmhneH7eG21mVa6duzUshlZAmny2+gbBrOY7qcmB7V6HAazRZotKeYQJERc63Q3DJDWUOTtxPsSCknku35IYdv0fcKP1mbWiG01odjMcPI1ti/YgYofX6hgcUf73Kon3OUaoAw46MZ1KduTkduR9gFF/fLsnOxleV/AYsuXeS7morY9csHfb5LB6JQGx03MU06PWjGk85g0bVf3VoHnv1nQuXZnSsaoADisMeMtgCS+4pmq1/6BEpojQkQJkOloeUA62Viht1n7XFt2fIaPc19fTz5QRa3uoEOo4Kk7SML8VAlbXmjm97oScf+O7A2DuHWBE80+djQRrdocQbuEAnIwJBagLpcxUFaBoCNEbSW5SF0V8fkuD9Zn08QydO/rkIBScHPX9T0i97XwRoyPa9yUaJoPFYrKSsczrXYvmpNx6FKCUY1ha8kN5PXFo73FA7wc9fx9BdXFu47/QsTDV7N+haeC7ONDkE6NJGKR07GQ+MwRygLR1UaunmmqCbp6Bqycs5WaVtgAQNAV/RcioibWlSgalEtIpVG3kOYrnpMY8212sMUOLB2QcGNXbzvi8ZoGRuSbc3a9XXapNEOtbYUXUqxA31+j8gIpUbCdomSOg3wTefRdCNCKmixzRXgRQhwnsoxR60cPyJSNkkQ3XbYdnWdBcv5i8fHYC15g7jRP4R0Vzja0qGfSbP1oowAAA" alt="" width="36" height="36"><img src="data:image/webp;base64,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" alt="" width="36" height="36"><img src="data:image/webp;base64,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" alt="" width="36" height="36"><img src="data:image/webp;base64,UklGRiQFAABXRUJQVlA4IBgFAADwGwCdASpgAGAAPnUukkYkoqGhNVSsqJAOiUAZKIqyXFScFeDJuEruqlSentAeQlib65fQFWJJUojkIV9oSDa2OGKvk0NN4y4lP/+PV6Vr4AMmy45OXnzMQf/HmbcEwEfSFZFfwZ2b/3QONLi56bKi/+r2VEWT4jllbsfkOmSxCLgeRm8EcmpqqVncJLQfOfcpRyezp9pW3B7OyyTnwvzdkE8UQlDCy1sUZBuhn+wbfzcDNf+uMFOJebn/y6f5CMfD02/PhyKGOQWC/6lgxJTazdSqSgwCirLlNuwQMiLg+WcLHyboTpwAAP75vCa1FKiEJldq6viGqDetaiafG4oB0puZF+lEvUrQw3/Nzna2GVPbe84AzwPqDxgY9vdGUc8R5hc9ug4wCOsuYKSjGi1OeszI7LWbKISNNNmWG12arhX9n8xlLtmew/tTs51bPK16NtRSlEQD5D3E2KBwCQkRerPu/qtQt1jTJSEWbTyFUWsNC/xNZhLBhGdSfcmXiOlenehfzIVFJKaNiaBcSUSs0L2PW8/iHoVX0GesKG5yjTKaUdno+IXDyOi3crL46uFN4/er0JcDdlz4QlhlEBFvgPzmezZiAFf+QoOsWB3V83IfEu6tpivUrkAfbwCEihByeXloy/6w9uPy82kmP31HW5dBRU0lhmR7rSoD/cozS+ynkDnVgyxY+EbgGXmkg6idorO/1PnW56EE9YX8Wuwd3Px1jNJjP4/Z13xsNzZv7YzbBK/gg4a9/lB4V5DRcQTHPXOZ8mutUcCM0AL9W4XnCwoWojN/l00gHNb+7kMEK+k94/QLgNkbhLJSew3nMQcQ9as1m/mESMXnyPC4N/ckdRIRlRYCAmg728bAyPSXqziZ3DYsV3vX5I899cMzghAKLYS7xHMGO1xO2G3j4dBbk94mQjnkSO5kKkC2IpLw9qgWe/klsim8tsDZvWgVAeTDKgo2TVQayau/9Z/8LnnHylmhqH5tc5aQyyzdN+T7astql50PFOdOKKFtxSulTYNsBkRYaexqjBI6bv0xN12/GO8cwb97MCB1+Dk9JWV/owP/iO5LqVifKr4mpTH9r6KuSHM7YFn2BrCWntdbAemVbE4adr6Pd7O+8B0NtM83xLAb3wW+9MsYG4+C3BwaoOAJTnwbY0Wd4882nf/WVafdT4kvZxUjMeR41do2E4fr/SKIGYHKMU5prKlnQR+1nOMbxF9jfd5gpTGnny/304ODdYHYnE6qP46pRX7F8eAHT7D0f/1WVhw8M56URCB2AQLxX/0SfBUPrVyNTBTEIsKUngJbybLMRxHjZwyZOG8+eD49tc9t6qJR0wBGip2IyIWFAoLZEqbz4ogtdmVPhSv8lBu+DQ55IJ4KXpYf+pji5Y0ACd5obi6ojIBBd4eWOiir5Ingq1Px3ZYZPuhJV4Tw3ZuTEPaUwbtdXBh8Qa/E0Focbe0Em4EVmKUpb5zoSXRc6di09h23qja8C8IN6Or7Z7df2V6Gp6BaRpZJy7b/vw2PBtFnTbDSbYX2kNJIn36C8mldHLodwzxEdwLn6OF6PZhgEN5gv5xI0n+g2iPI/IxId3+bFsylkg0M7xKe6S7C9GdpQ8l8YUgQoB2HCbf1cFi3dcVXHoVuivDSAQXKxgOWZi20D98Uvttr/mjZORdQX4+1d9tEwfLsLv/5v03g+ysXwmwfF1vQefOhQSTw/D8bau9o2i0jk5Z1qAtrc87itebYGfEAAA==" alt="" width="36" height="36"><img src="data:image/webp;base64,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" alt="" width="36" height="36"></span><span class="trx"><b>200,000+ Creators</b><small>are already building &amp; selling with Graphy</small></span></div>
-      <i class="trd" aria-hidden="true"></i>
-      <div class="tr1"><span class="trs"><svg class="ic"><use href="#i-shield"/></svg></span><span class="trx"><b>Secure Payment</b><small>via Razorpay</small></span></div>
     </div>
   </div>
 </header>
@@ -1236,7 +1294,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <div class="cta rv">
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
     </div>
   </div>
 </section>
@@ -1331,7 +1390,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="cta rv">
       <div class="urg"><span class="pulse"></span>Workshop starts in <b data-cdt>00d : 00h : 00m : 00s</b></div>
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
     </div>
   </div>
 </section>
@@ -1341,7 +1401,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap center">
     <div class="strip rv">
       <p><span class="gtd">And the best part?</span> <span class="lt">You don’t need to figure this out alone!</span></p>
-      <div class="strip-r"><span>We’ll walk you through exactly how to make it happen inside the workshop</span><a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Register Now <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a></div>
+      <div class="strip-r"><span>We’ll walk you through exactly how to make it happen inside the workshop</span><a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay" data-strip>Register Now <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a><div class="seats seats-m" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div></div>
     </div>
 
     <div class="wa-head center">
@@ -1376,7 +1436,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="cta rv">
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span></div>
     </div>
   </div>
 </section>
@@ -1400,7 +1461,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="cta rv" style="margin-top:44px">
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
     </div>
   </div>
 </section>
@@ -1579,7 +1641,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="cta rv" style="margin-top:52px">
       <div class="urg"><span class="pulse"></span>Workshop starts in <b data-cdt>00d : 00h : 00m : 00s</b></div>
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
     </div>
   </div>
 </section>
@@ -1620,7 +1683,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="mquote"><svg class="ic icf"><use href="#i-quote"/></svg><p>In this workshop, he will walk you through exactly how to simplify your coaching business and leverage AI-powered tools like Graphy to scale with confidence.</p></div>
         <div class="mcta">
           <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-          <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+          <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
         </div>
       </div>
     </div>
@@ -1643,6 +1707,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="cta rv">
       <div class="urg"><span class="pulse"></span>Workshop starts in <b data-cdt>00d : 00h : 00m : 00s</b></div>
       <a class="btn" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Register Now <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
     </div>
   </div>
 </section>
@@ -1668,7 +1733,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="cdc"><b data-cd="s">00</b><em>Seconds</em></div>
         </div>
         <a class="btn btn-w" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Yes, I Want to Simplify My Coaching Business <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
-        <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg>Register for the Workshop Now for just <span data-w="price">99</span> INR</span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
+      <div class="seats" role="group" aria-label="170 of 200 seats filled, only 30 left"><div class="seats-top"><em class="seats-f"><b data-w="filled">170</b>/<b data-w="total">200</b> seats filled</em><em class="seats-l"><i class="pulse"></i>Only <b data-w="left">30</b> left</em></div><div class="seats-bar" aria-hidden="true"><i></i></div></div>
+        <div class="ctr"><span class="micro"><svg class="ic"><use href="#i-ticket"/></svg><span>Register for the Workshop Now for just <s class="was">₹<span data-w="mrp">499</span></s> <b class="now">₹<span data-w="price">99</span></b></span></span><span class="micro ok"><svg class="ic"><use href="#i-shield"/></svg>Secure payment via Razorpay</span></div>
       </div>
     </div>
   </div>
@@ -1684,7 +1750,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="sb-r">
     <span class="sb-cd">Workshop starts in <b data-cdt-short>0d 0h 0m 0s</b></span>
-    <a class="btn btn-sm" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay">Register for ₹<span data-w="price">99</span> <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
+    <a class="btn btn-sm" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay"><span>Register for <s class="was">₹<span data-w="mrp">499</span></s> ₹<span data-w="price">99</span></span> <span class="arr"><svg class="ic"><use href="#i-arr"/></svg></span></a>
   </div>
 </div>
 
@@ -1701,6 +1767,39 @@ button{font:inherit;color:inherit;cursor:pointer}
   set('[data-w="date"]', dateTxt);
   set('[data-w="time"]', timeTxt);
   set('[data-w="price"]', W.price);
+  /* original price (struck through) */
+  if (W.originalPrice) set('[data-w="mrp"]', W.originalPrice);
+  else document.querySelectorAll('.was').forEach(function(el){ el.style.display = 'none'; });
+  /* seats: "filled/total" + "Only N left" — counts up/down when the bar scrolls into view */
+  var total = Math.max(1, +W.seatsTotal || 200), filled = Math.max(0, Math.min(total, +W.seatsFilled || 0)), left = total - filled;
+  var pct = Math.max(6, filled / total * 100);
+  var seatEls = document.querySelectorAll('.seats');
+  seatEls.forEach(function(el){
+    el.setAttribute('aria-label', filled + ' of ' + total + ' seats filled, only ' + left + ' left');
+    el.querySelector('[data-w="total"]').textContent = total;
+    el.querySelector('[data-w="filled"]').textContent = filled;
+    el.querySelector('[data-w="left"]').textContent = left;
+  });
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el){
+    var bar = el.querySelector('.seats-bar i'), f = el.querySelector('[data-w="filled"]'), l = el.querySelector('[data-w="left"]');
+    if (still){ bar.style.width = pct + '%'; return; }
+    var t0 = null, dur = 1800;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      bar.style.width = (pct * e).toFixed(2) + '%';
+      f.textContent = Math.round(filled * e);
+      l.textContent = total - Math.round(filled * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !still){
+    seatEls.forEach(function(el){ el.querySelector('[data-w="filled"]').textContent = 0; el.querySelector('[data-w="left"]').textContent = total; });
+    var sio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ run(e.target); sio.unobserve(e.target); } }); }, { threshold: 0.3 });
+    seatEls.forEach(function(el){ sio.observe(el); });
+  } else seatEls.forEach(function(el){ el.querySelector('.seats-bar i').style.width = pct + '%'; });
   if (W.paymentLink) document.querySelectorAll('a[data-w="pay"]').forEach(function(a){ a.href = W.paymentLink; });
   var md = document.querySelector('meta[name="description"]');
   if (md && dateTxt && timeTxt) md.setAttribute('content', 'Live workshop on ' + dateTxt + ', ' + timeTxt + ' on Zoom: how to launch, sell, and scale your academic coaching business online without any technical knowledge. Register for just \u20B9' + (W.price || '99') + '.');
