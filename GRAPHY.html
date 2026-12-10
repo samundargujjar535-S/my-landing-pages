@@ -1288,7 +1288,6 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 .cl-t{margin-top:20px;font:600 20px/1.35 var(--f);letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .cl-k{margin-bottom:12px;font:600 12px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .close-sec{padding:0 0 84px}
-.faq-sec{padding-bottom:130px}
 @media (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:980px){.mtxt .mh{margin-top:0}.mtxt .mhl{margin-top:16px}.cl-p{margin-left:auto;margin-right:auto}}
 @media (max-width:760px){
@@ -1304,11 +1303,66 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 .mh{font-size:clamp(25px,7vw,30px)}
 .wa-end{margin-top:26px}
 .close-sec{padding:0 0 52px}
-.faq-sec{padding-bottom:110px}
 .cl-p{font-size:15.5px}
 .cl-t{font-size:17.5px}
 }
 @media (max-width:380px){.wcard p{font-size:16px}}
+/* ================= v8: year-end theme (Dec 2026 -> 2027) ================= */
+:root{--gold:#F2C56B;--gold-l:#FBE7B5;--gold-d:#C98D2E}
+.ye-bar{position:relative;z-index:6;overflow:hidden;background:linear-gradient(90deg,#07081F,#15165A 50%,#07081F);border-bottom:1px solid rgba(242,197,107,.32);color:#fff}
+.ye-bar::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(251,231,181,.6) 1px,transparent 1.6px),radial-gradient(rgba(174,184,255,.5) 1px,transparent 1.6px);background-size:46px 30px,64px 38px;background-position:0 0,23px 15px;animation:yeTw 3.5s ease-in-out infinite alternate;pointer-events:none}
+.ye-shine{position:absolute;top:0;bottom:0;left:-30%;width:28%;background:linear-gradient(100deg,transparent,rgba(242,197,107,.2),transparent);animation:yeShine 6s ease-in-out infinite;pointer-events:none}
+.ye-bar-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:16px}
+.ye-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:linear-gradient(90deg,var(--gold-l),var(--gold) 60%,var(--gold-d));color:#3A2505;font:700 11px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(242,197,107,.6)}
+.ye-badge .ic{width:13px;height:13px;stroke-width:2.4}
+.ye-msg{margin:0;font:500 14.5px/1.3 var(--f);color:rgba(255,255,255,.88)}
+.ye-msg b,.ye-gold{background:linear-gradient(90deg,var(--gold-l),var(--gold) 55%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.ye-short{display:none}
+.ye-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(242,197,107,.55);color:var(--gold-l);font:700 13px/1 var(--f);white-space:nowrap;text-decoration:none;transition:background .3s,color .3s}
+.ye-cta:hover{background:var(--gold);color:#3A2505}
+.ye-cta .ic{width:14px;height:14px;stroke-width:2.4}
+@keyframes yeShine{0%{left:-30%}60%,100%{left:110%}}
+@keyframes yeTw{from{opacity:.14}to{opacity:.4}}
+.ye-spark{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ye-spark i{position:absolute;top:-12px;left:var(--x);width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:var(--c,#F7D894);box-shadow:0 0 9px var(--c,#F7D894);opacity:0;animation:yeFall var(--t,16s) linear var(--dl,0s) infinite}
+@keyframes yeFall{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}80%{opacity:.6}100%{transform:translate3d(var(--dx,24px),105vh,0);opacity:0}}
+.ye-chip{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(6,7,26,.26);border:1px solid rgba(251,231,181,.42);font:600 13.5px/1 var(--f);color:#fff;white-space:nowrap}
+.ye-chip s{color:rgba(255,255,255,.62);text-decoration-color:rgba(255,140,140,.95);text-decoration-thickness:2px}
+.ye-chip b{color:var(--gold-l);font-weight:700}
+.ye-chip .ic{width:14px;height:14px;color:var(--gold);stroke-width:2.4}
+.ye-wm{position:absolute;right:-12px;bottom:-54px;z-index:0;font:800 clamp(130px,15vw,220px)/1 var(--f);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(251,231,181,.2);pointer-events:none;user-select:none}
+.clc .cl-l,.clc .cl-r{position:relative;z-index:1}
+.ye-tab{position:absolute;top:-11px;left:26px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:linear-gradient(90deg,var(--gold-l),var(--gold) 60%,var(--gold-d));color:#3A2505;font:700 10px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(242,197,107,.75);pointer-events:none}
+.ye-tab .ic{width:11px;height:11px;stroke-width:2.6}
+.faq-sec{padding-bottom:84px}
+.ye-foot{position:relative;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 50% 0%,rgba(86,102,243,.22),transparent 70%),#06071A;color:#fff;padding:48px 0 124px}
+.ye-foot::before{content:"";position:absolute;left:50%;top:0;width:min(720px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ye-foot .wrap{position:relative;z-index:1}
+.yf-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.yf-l{display:flex;flex-direction:column;gap:9px}
+.yf-brand{font:700 18px/1 var(--f);letter-spacing:.2em}
+.yf-sub{font-size:14px;color:rgba(255,255,255,.6);text-wrap:balance}
+.yf-sub span{white-space:nowrap}
+.yf-wish{display:inline-flex;align-items:center;gap:10px;margin:0;font:600 clamp(21px,2.3vw,30px)/1.2 var(--f);letter-spacing:-.025em}
+.yf-wish .ic{width:24px;height:24px;color:var(--gold)}
+.yf-bot{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.42)}
+@media (max-width:980px){.ye-tab{left:16px;top:-10px}}
+@media (max-width:760px){
+.ye-bar-in{gap:10px;padding:8px 12px}
+.ye-long,.ye-cta{display:none}
+.ye-short{display:inline}
+.ye-msg{font-size:13px}
+.ye-badge{font-size:10px;padding:5px 9px}
+.ye-chip{font-size:12.5px;padding:7px 12px;gap:7px}
+.ye-wm{right:auto;left:50%;transform:translateX(-50%);bottom:-34px;font-size:120px;-webkit-text-stroke-color:rgba(251,231,181,.14)}
+.faq-sec{padding-bottom:60px}
+.ye-foot{padding:38px 0 104px;text-align:center}
+.yf-row{flex-direction:column;align-items:center;gap:18px}
+.yf-l{align-items:center}
+.yf-sub{font-size:13px;line-height:1.5}
+.yf-bot{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ye-spark,.ye-shine{display:none}.ye-bar::before{animation:none;opacity:.3}}
 /* phone: show all 4 stats - 200,000+ on top, the other 3 in one row */
 @media (max-width:760px){
 .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1374,6 +1428,15 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A57DD"/><stop offset="1" stop-color="#2731B5"/></linearGradient>
 </defs>
 </svg>
+<!-- YEAR-END ANNOUNCEMENT BAR -->
+<div class="ye-bar" role="note">
+<i class="ye-shine" aria-hidden="true"></i>
+<div class="ye-bar-in">
+<span class="ye-badge"><svg class="ic"><use href="#i-spark"/></svg>Year-End Special</span>
+<p class="ye-msg"><span class="ye-long">Leave the 10-tool juggling in 2026. Start <b>2027</b> with one AI-powered platform.</span><span class="ye-short">Start <b>2027</b> with one platform</span></p>
+<a class="ye-cta" href="https://pages.razorpay.com/pl_QpR52AGcoFSzTQ/view" data-w="pay"><span>Join for ₹<span data-w="price">99</span></span><svg class="ic"><use href="#i-arr"/></svg></a>
+</div>
+</div>
 <!-- ===================== HERO ===================== -->
 <header class="hero" id="top">
 <div class="hbg" aria-hidden="true">
@@ -1388,6 +1451,7 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 <i class="slab s2" style="left:calc(50% - 580px);width:80px;height:44%;opacity:.75;transform:perspective(700px) rotateY(24deg)"></i>
 <i class="slab s3 r" style="right:calc(50% - 690px);width:120px;height:58%;transform:perspective(700px) rotateY(-28deg)"></i>
 <i class="slab s4 r" style="right:calc(50% - 580px);width:80px;height:44%;opacity:.75;transform:perspective(700px) rotateY(-24deg)"></i>
+<div class="ye-spark" aria-hidden="true"><i style="--x:64.3%;--s:3.8px;--t:21.6s;--dl:-4.3s;--dx:-32px;--c:#C9CFFF"></i><i style="--x:26.4%;--s:3.4px;--t:14.5s;--dl:-18.4s;--dx:11px;--c:#F7D894"></i><i style="--x:19.6%;--s:4.4px;--t:16.9s;--dl:-1.6s;--dx:33px;--c:#F7D894"></i><i style="--x:64.8%;--s:3.6px;--t:16.3s;--dl:-9.2s;--dx:-34px;--c:#C9CFFF"></i><i style="--x:65.1%;--s:4.6px;--t:12.1s;--dl:-21.4s;--dx:21px;--c:#F7D894"></i><i style="--x:26.3%;--s:3.6px;--t:15.4s;--dl:-14.3s;--dx:27px;--c:#F7D894"></i><i style="--x:15.5%;--s:4.5px;--t:19.5s;--dl:-20.1s;--dx:-36px;--c:#C9CFFF"></i><i style="--x:76.5%;--s:3.4px;--t:13.7s;--dl:-15.6s;--dx:-7px;--c:#F7D894"></i><i style="--x:53.9%;--s:2.1px;--t:21.8s;--dl:-14.3s;--dx:17px;--c:#F7D894"></i><i style="--x:76.9%;--s:2.9px;--t:17.7s;--dl:-9.1s;--dx:-1px;--c:#C9CFFF"></i><i style="--x:97.7%;--s:4.3px;--t:16.7s;--dl:-0.3s;--dx:-20px;--c:#F7D894"></i><i style="--x:77.0%;--s:2.5px;--t:15.6s;--dl:-11.4s;--dx:26px;--c:#F7D894"></i><i style="--x:25.9%;--s:2.5px;--t:19.4s;--dl:-12.2s;--dx:2px;--c:#C9CFFF"></i><i style="--x:34.5%;--s:2.1px;--t:15.4s;--dl:-2.5s;--dx:-8px;--c:#F7D894"></i><i style="--x:78.4%;--s:3.8px;--t:12.8s;--dl:-10.0s;--dx:-4px;--c:#F7D894"></i><i style="--x:51.3%;--s:3.5px;--t:21.1s;--dl:-4.8s;--dx:21px;--c:#C9CFFF"></i><i style="--x:55.2%;--s:4.3px;--t:18.9s;--dl:-0.1s;--dx:-33px;--c:#F7D894"></i><i style="--x:37.8%;--s:2.5px;--t:19.0s;--dl:-18.8s;--dx:-36px;--c:#F7D894"></i><i style="--x:56.0%;--s:3.1px;--t:16.6s;--dl:-0.1s;--dx:5px;--c:#C9CFFF"></i><i style="--x:73.2%;--s:3.6px;--t:14.3s;--dl:-4.2s;--dx:2px;--c:#F7D894"></i><i style="--x:81.8%;--s:4.1px;--t:12.6s;--dl:-21.7s;--dx:-35px;--c:#F7D894"></i><i style="--x:19.6%;--s:4.2px;--t:14.9s;--dl:-3.0s;--dx:19px;--c:#C9CFFF"></i><i style="--x:60.1%;--s:3.2px;--t:14.3s;--dl:-8.1s;--dx:-5px;--c:#F7D894"></i><i style="--x:4.9%;--s:3.3px;--t:15.1s;--dl:-10.3s;--dx:15px;--c:#F7D894"></i><i style="--x:79.2%;--s:3.7px;--t:17.1s;--dl:-17.8s;--dx:2px;--c:#C9CFFF"></i><i style="--x:97.6%;--s:3.8px;--t:21.0s;--dl:-2.7s;--dx:37px;--c:#F7D894"></i><i style="--x:61.1%;--s:3.8px;--t:14.4s;--dl:-7.0s;--dx:-35px;--c:#F7D894"></i><i style="--x:14.1%;--s:3.0px;--t:12.9s;--dl:-20.2s;--dx:-19px;--c:#C9CFFF"></i><i style="--x:74.3%;--s:3.9px;--t:21.6s;--dl:-4.1s;--dx:16px;--c:#F7D894"></i><i style="--x:90.3%;--s:3.5px;--t:17.2s;--dl:-18.7s;--dx:37px;--c:#F7D894"></i><i style="--x:6.9%;--s:2.7px;--t:17.4s;--dl:-2.1s;--dx:36px;--c:#C9CFFF"></i><i style="--x:54.4%;--s:4.0px;--t:15.7s;--dl:-14.0s;--dx:-14px;--c:#F7D894"></i><i style="--x:39.6%;--s:2.5px;--t:12.1s;--dl:-5.3s;--dx:-15px;--c:#F7D894"></i><i style="--x:71.7%;--s:4.4px;--t:21.6s;--dl:-10.4s;--dx:-32px;--c:#C9CFFF"></i></div>
 </div>
 <div class="wrap center hero-in">
 <div class="hpill rv"><b><span class="pulse"></span><span>Live Online Workshop</span></b><span class="sep" aria-hidden="true"></span><span class="aud">For Coaches · Creators · Educators · Trainers</span></div>
@@ -1759,8 +1823,10 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 <section class="close-sec">
 <div class="wrap">
 <div class="clc rv">
+<span class="ye-wm" aria-hidden="true">2027</span>
 <div class="cl-l">
 <span class="cl-brand"><span class="pulse"></span><b>Graphy</b> · Live Online Workshop</span>
+<span class="ye-chip"><s>2026: 10 tools</s><svg class="ic"><use href="#i-arr"/></svg><b>2027: One platform</b></span>
 <h2>Your Online Business Could Be Much Easier to Manage</h2>
 <p class="cl-p">Discover how to bring your website, courses, payments, webinars and automations together with Graphy. Join us for a live session and see how you can build, sell and manage your business.</p>
 <div class="chips">
@@ -1807,8 +1873,20 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 </div>
 </div>
 </section>
+<!-- ===================== FOOTER (year-end) ===================== -->
+<footer class="ye-foot">
+<div class="ye-spark" aria-hidden="true"><i style="--x:79.2%;--s:2.5px;--t:18.6s;--dl:-19.4s;--dx:2px;--c:#C9CFFF"></i><i style="--x:97.6%;--s:2.6px;--t:22.9s;--dl:-3.0s;--dx:37px;--c:#F7D894"></i><i style="--x:61.1%;--s:2.6px;--t:15.7s;--dl:-7.6s;--dx:-35px;--c:#F7D894"></i><i style="--x:14.1%;--s:2.2px;--t:14.0s;--dl:-22.1s;--dx:-19px;--c:#C9CFFF"></i><i style="--x:74.3%;--s:2.6px;--t:23.5s;--dl:-4.5s;--dx:16px;--c:#F7D894"></i><i style="--x:90.3%;--s:2.4px;--t:18.7s;--dl:-20.4s;--dx:37px;--c:#F7D894"></i><i style="--x:6.9%;--s:2.0px;--t:18.9s;--dl:-2.3s;--dx:36px;--c:#C9CFFF"></i><i style="--x:54.4%;--s:2.7px;--t:17.0s;--dl:-15.2s;--dx:-14px;--c:#F7D894"></i><i style="--x:39.6%;--s:1.9px;--t:13.1s;--dl:-5.8s;--dx:-15px;--c:#F7D894"></i><i style="--x:71.7%;--s:2.9px;--t:23.6s;--dl:-11.3s;--dx:-32px;--c:#C9CFFF"></i><i style="--x:25.5%;--s:1.7px;--t:21.4s;--dl:-20.9s;--dx:40px;--c:#F7D894"></i><i style="--x:14.5%;--s:2.8px;--t:23.8s;--dl:-13.1s;--dx:17px;--c:#F7D894"></i></div>
+<div class="wrap">
+<div class="yf-row">
+<div class="yf-l"><span class="yf-brand">GRAPHY</span><span class="yf-sub">Live Online Workshop · <span data-w="date">12th December</span> · <span data-w="time">6:00 PM</span> · Live on Zoom</span></div>
+<p class="yf-wish"><span>Here’s to a bigger, simpler <span class="ye-gold">2027</span></span><svg class="ic"><use href="#i-spark"/></svg></p>
+</div>
+<div class="yf-bot"><span>© 2026 Graphy</span><span>Build · Sell · Grow · Connect</span></div>
+</div>
+</footer>
 <!-- ===================== STICKY BAR ===================== -->
 <div class="sbar show" id="sbar">
+<span class="ye-tab"><svg class="ic"><use href="#i-spark"/></svg>Year-End Special</span>
 <div class="sb-l">
 <span class="pulse"></span>
 <span class="sb-g">GRAPHY</span>
