@@ -1260,7 +1260,7 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 .hvid-mk{display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .hvid-mk .ic{width:30px;height:30px}
 .hvid-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stats{grid-template-columns:1.3fr repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:1.25fr repeat(3,minmax(0,1fr));max-width:880px}
 .bc h3 .bn{display:block;margin-bottom:9px;font:700 12px/1 var(--f);letter-spacing:.16em;color:var(--peri)}
 .lead b{font-weight:600;color:var(--ink)}
 .dk .lead b{color:#fff}
@@ -1301,6 +1301,17 @@ background:radial-gradient(ellipse 52% 38% at 50% 22%,rgba(6,7,16,.55),transpare
 .cl-t{font-size:17.5px}
 }
 @media (max-width:380px){.wcard p{font-size:16px}}
+/* phone: show all 4 stats - 200,000+ on top, the other 3 in one row */
+@media (max-width:760px){
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats .st:not(.hero-st){display:flex}
+.st.hero-st{grid-column:1/-1}
+.st:not(.hero-st){padding:16px 6px;gap:6px;border-top:0;justify-content:flex-start}
+.st:not(.hero-st) b{font-size:24px}
+.st:not(.hero-st)>span{font-size:12.5px;line-height:1.3;min-height:0}
+.st:nth-child(2){border-left:0}
+.st:nth-child(3),.st:nth-child(4){border-left:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
